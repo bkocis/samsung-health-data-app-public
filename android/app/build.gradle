@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' version '9.1.0' }
+
+android {
+    namespace 'local.stride'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'local.stride'
+        minSdk 29
+        targetSdk 35
+        versionCode 2
+        versionName '1.0.1'
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('dashboardAssets').get().asFile
+}
+
+tasks.register('copyDashboard', Sync) {
+    from(rootProject.file('../dashboard')) {
+        include 'index.html', '*.css', 'app.js', 'vendor/**'
+    }
+    into layout.buildDirectory.dir('dashboardAssets')
+}
+tasks.named('preBuild').configure { dependsOn 'copyDashboard' }
+
+dependencies {
+    implementation 'androidx.activity:activity-ktx:1.10.1'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation files('libs/1.1.0/libs/samsung-health-data-api-1.1.0.aar')
+    // A local AAR has no transitive metadata. Samsung's Parcelable classes need this at runtime.
+    implementation 'org.jetbrains.kotlin:kotlin-parcelize-runtime:2.2.10'
+    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+}

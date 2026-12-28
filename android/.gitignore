@@ -1,0 +1,6 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+# Samsung's separately licensed SDK, if locally downloaded.
+app/libs/

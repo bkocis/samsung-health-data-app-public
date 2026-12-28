@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Stride — Activity dashboard</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="heatmap.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Stride home"><span class="brand-mark">s</span><span>stride<span class="brand-dot">.</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span id="source-label">Your Samsung Health data</span><span class="local-pill">PRIVATE · LOCAL</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR MOVEMENT JOURNAL</p>
+          <h1>Small steps.<br><span>Long way.</span></h1>
+          <p class="intro-copy">A clear view of your daily steps and rides, all in one place.</p>
+        </div>
+        <div class="date-range-card">
+          <span class="calendar-icon">▦</span><div><span class="label">YOUR DATA SPANS</span><strong id="date-range">Loading your history…</strong></div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Dashboard date controls">
+        <div class="view-switch" role="tablist" aria-label="Time period">
+          <button data-view="day" role="tab">Day</button><button data-view="week" role="tab">Week</button><button data-view="month" role="tab">Month</button>
+        </div>
+        <div class="period-control">
+          <button id="previous" class="icon-button" aria-label="Previous period">←</button>
+          <div class="period-title" id="period-title"></div>
+          <button id="next" class="icon-button" aria-label="Next period">→</button>
+        </div>
+        <div class="history-controls">
+          <select id="bike-year" aria-label="Jump to a year in bike history"><option value="">Bike history by year</option></select>
+          <button class="today-button" id="latest">Latest day <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Period totals">
+        <article class="summary-card steps-card"><div class="summary-top"><span class="summary-icon steps-icon">↗</span><span class="card-kicker">TOTAL STEPS</span><span class="card-mark">01</span></div><div class="summary-value" id="total-steps">—</div><div class="summary-foot"><span id="steps-foot">Across this period</span><span class="trend-tag" id="steps-average">— / day</span></div></article>
+        <article class="summary-card bike-card"><div class="summary-top"><span class="summary-icon bike-icon">⌁</span><span class="card-kicker">BICYCLE DISTANCE</span><span class="card-mark">02</span></div><div class="summary-value"><span id="total-km">—</span><small id="total-km-unit">km</small></div><div class="summary-foot"><span id="rides-foot">Across this period</span><span class="trend-tag" id="ride-count">— rides</span></div></article>
+        <article class="summary-card active-card"><div class="summary-top"><span class="summary-icon active-icon">✳</span><span class="card-kicker">ACTIVE DAYS</span><span class="card-mark">03</span></div><div class="summary-value"><span id="active-days">—</span><small>days</small></div><div class="summary-foot"><span>Days with a recorded ride</span><span class="active-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></article>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-heading"><div><p class="eyebrow">YOUR RHYTHM</p><h2 id="chart-title">Daily movement</h2></div><div class="legend"><span><i class="legend-step"></i>Steps</span><span><i class="legend-bike"></i>Bike km</span></div></div>
+        <div id="chart" class="chart-area" aria-label="Daily steps and bicycle distance chart"></div>
+        <div class="chart-caption"><span>Choose a day to see its activities</span><span class="chart-hint"><b>●</b> Selected day</span></div>
+      </section>
+
+      <section class="activity-map-card" aria-labelledby="activity-map-title">
+        <div class="activity-map-heading">
+          <div><p class="eyebrow">DAILY CONSISTENCY</p><h2 id="activity-map-title">Activity score</h2>
+            <p class="activity-score-definition">Daily score = steps ÷ 60,000 × 100 + bike km ÷ 40 × 100. The targets are weekly.</p>
+          </div>
+          <label class="activity-year-picker"><span>YEAR</span><select id="activity-year" aria-label="Activity score year"></select></label>
+        </div>
+        <div id="activity-heatmap" class="activity-heatmap" aria-label="GitHub-style daily activity score calendar"></div>
+        <div class="activity-map-footer"><span>Each square is one day. Select a square to open that day's details.</span><div class="score-legend" aria-label="Activity score colors"><span>Less</span><i class="score-level-0"></i><i class="score-level-1"></i><i class="score-level-2"></i><i class="score-level-3"></i><i class="score-level-4"></i><span>More</span></div></div>
+      </section>
+
+      <section class="detail-section" id="day-detail">
+        <div class="detail-heading"><div><p class="eyebrow">DAY DETAILS · MUNICH TIME</p><h2 id="detail-date">Select a day</h2></div><label class="date-picker-wrap"><span>JUMP TO</span><input type="date" id="date-picker" aria-label="Select a date"></label></div>
+        <div class="day-stats"><div><span class="mini-icon step-mini">↗</span><span class="mini-label">STEPS</span><strong id="day-steps">—</strong></div><div><span class="mini-icon bike-mini">⌁</span><span class="mini-label">BIKE DISTANCE</span><strong><span id="day-km">—</span><small id="day-km-unit"> km</small></strong></div><div><span class="mini-icon time-mini">◷</span><span class="mini-label">RIDES</span><strong id="day-rides">—</strong></div></div>
+        <p id="day-distance-note" class="distance-note" hidden></p>
+        <div class="ride-layout">
+          <div class="map-card">
+            <div class="map-top">
+              <div><span class="eyebrow">ROUTE</span><h3 id="map-title">Choose a ride</h3></div>
+              <div class="map-actions"><span class="map-badge" id="map-distance">—</span><button class="map-tiles-toggle" id="toggle-map-tiles" type="button" aria-controls="map" aria-describedby="map-service-note" disabled>Show OpenStreetMap</button></div>
+            </div>
+            <div id="map" role="region" aria-label="Bicycle route"><div class="map-empty"><span>⌖</span><strong>Your route will appear here</strong><small>Select a day with a recorded bicycle activity</small></div></div>
+            <div class="map-legend"><span><i class="start-dot"></i>Start</span><span><i class="end-dot"></i>Finish</span><span id="map-status" role="status"></span></div>
+            <p id="map-service-note" class="map-service-note">The street map sends the visible map area to OpenStreetMap. Your GPS track stays local.</p>
+          </div>
+          <aside class="ride-panel"><div class="ride-panel-heading"><div><span class="eyebrow">ACTIVITIES</span><h3>On this day</h3></div><span class="ride-count-pill" id="ride-pill">0</span></div><div id="ride-list" class="ride-list"><div class="no-rides">No bicycle activities recorded for this day.</div></div><div class="speed-card"><div class="speed-heading"><div><span class="eyebrow">PACE</span><h3>Ride speed</h3></div><span id="avg-speed" class="avg-speed">— km/h avg</span></div><div id="speed-chart" class="speed-chart"><div class="speed-placeholder">Select a ride to view its speed profile</div></div><div class="speed-axis"><span>Start</span><span>Finish</span></div></div></aside>
+        </div>
+      </section>
+      <footer><span>Built from your Samsung Health export</span><span>Your activity data stays in this browser · Street map is opt-in</span></footer>
+    </main>
+  </div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Fallback IANA time-zone database for zoneinfo (Munich ride dates).
+tzdata==2026.6

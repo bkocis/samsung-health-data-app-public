@@ -1,0 +1,31 @@
+.activity-map-card{margin-top:15px;padding:21px 22px 15px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
+.activity-map-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.activity-map-heading .eyebrow{margin-bottom:5px}
+.activity-map-heading h2{margin:0;color:var(--ink);font:700 19px Manrope,sans-serif;letter-spacing:-.5px}
+.activity-score-definition{margin:8px 0 0;color:#858b81;font-size:11px;line-height:1.55}
+.activity-year-picker{display:flex;align-items:center;gap:9px;flex-shrink:0;color:#848b80;font:500 9px 'DM Mono',monospace;letter-spacing:.1em}
+.activity-year-picker select{min-width:82px;padding:8px 10px;border:1px solid #e0e4db;border-radius:7px;background:#fff;color:#475348;font:500 11px 'DM Sans',sans-serif}
+.activity-heatmap{overflow-x:auto;overscroll-behavior-x:contain;padding:16px 0 6px;scrollbar-color:#cdd8c8 transparent;scrollbar-width:thin}
+.activity-heatmap-svg{display:block;max-width:none;font-family:'DM Sans',sans-serif}
+.heatmap-weekday{fill:#848b81;font-size:9px}
+.heatmap-month{fill:#687168;font-size:10px}
+.heatmap-day{stroke:rgba(27,31,35,.06);stroke-width:1;cursor:pointer;transition:stroke .12s,filter .12s}
+.heatmap-day:hover{stroke:#263129;stroke-width:1.5;filter:brightness(.94)}
+.heatmap-day:focus-visible{stroke:#263129;stroke-width:2;outline:none}
+.heatmap-day.is-selected{stroke:#102d1b;stroke-width:2}
+.score-level-0{fill:#ebedf0}
+.score-level-1{fill:#9be9a8}
+.score-level-2{fill:#40c463}
+.score-level-3{fill:#30a14e}
+.score-level-4{fill:#216e39}
+.score-no-data{fill:#fafbf8;stroke:#e4e8df;cursor:pointer}
+.activity-map-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#92988d;font-size:10px;padding-top:7px}
+.score-legend{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.score-legend span{font-size:9px;margin:0 3px}
+.score-legend i{display:block;width:11px;height:11px;border-radius:2px;border:1px solid rgba(27,31,35,.06)}
+.score-legend .score-level-0{fill:none;background:#ebedf0}
+.score-legend .score-level-1{fill:none;background:#9be9a8}
+.score-legend .score-level-2{fill:none;background:#40c463}
+.score-legend .score-level-3{fill:none;background:#30a14e}
+.score-legend .score-level-4{fill:none;background:#216e39}
+@media(max-width:560px){.activity-map-card{padding:17px 13px 12px}.activity-map-heading{gap:8px}.activity-map-heading h2{font-size:17px}.activity-score-definition{font-size:10px}.activity-map-footer{align-items:flex-start;flex-direction:column;gap:9px}.score-legend{align-self:flex-end}.activity-year-picker{font-size:8px;gap:5px}.activity-year-picker select{min-width:70px;padding:7px 6px}}

@@ -1,0 +1,22 @@
+.venv
+
+# Private Samsung Health exports and generated dashboard data
+/Samsung_Health_Export_*
+/samsunghealth*/
+/dashboard/data.json
+
+# Android / Gradle generated files and local IDE configuration
+/android/.gradle/
+/android/**/build/
+/android/local.properties
+/android/.idea/
+/android/**/*.iml
+/android/**/captures/
+/android/**/.externalNativeBuild/
+/android/**/.cxx/
+/android/**/*.apk
+/android/**/*.aab
+/android/**/*.jks
+/android/**/*.keystore
+/android/**/key.properties
+
